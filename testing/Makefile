@@ -111,6 +111,8 @@ LDFLAGS_EXTRA_COCO = --org=0E00 --limit=7C00
 LDFLAGS_EXTRA_ADAM = -pragma-define:CRT_ON_EXIT=0xFC30
 # No DOS file calls, so the tests also run from a boot disk with no DOS loaded
 LDFLAGS_EXTRA_TRS80M1 = -lndos
+# An 8K 600 board's upper 4K and the card's 24K, clear of the card's boot loader at $0E00
+LDFLAGS_EXTRA_OSIC1P = --start-addr 0x1000
 
 TESTS_DIR = tests
 TESTS_LIB = fnlib-test
@@ -133,6 +135,7 @@ LIBS_EXTRA_MSDOS = $(call library-flag,$(TESTS_LIB_DIR)/lib$(TESTS_LIB).$(PLATFO
 LIBS_EXTRA_MODEL2 = $(call library-flag,$(TESTS_LIB).$(PLATFORM).lib)
 LIBS_EXTRA_MSX = $(call library-flag,$(TESTS_LIB).$(PLATFORM).lib)
 LIBS_EXTRA_NES = $(call library-flag,$(TESTS_LIB).$(PLATFORM).lib)
+LIBS_EXTRA_OSIC1P = $(call library-flag,$(TESTS_LIB).$(PLATFORM).lib)
 LIBS_EXTRA_PMD85 = $(call library-flag,$(TESTS_LIB).$(PLATFORM).lib)
 LIBS_EXTRA_H89_CPM = $(call library-flag,$(TESTS_LIB).$(PLATFORM).lib)
 LIBS_EXTRA_H89_HDOS = $(call library-flag,$(TESTS_LIB).$(PLATFORM).lib)

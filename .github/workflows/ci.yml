@@ -30,6 +30,7 @@ jobs:
           - msdos
           - msx
           - nes
+          - osic1p
           - pmd85
           - s100-cpm
           - trs80m1

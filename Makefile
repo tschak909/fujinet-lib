@@ -13,6 +13,7 @@ PLATFORMS += model2
 PLATFORMS += msdos
 PLATFORMS += msx
 PLATFORMS += nes
+PLATFORMS += osic1p
 PLATFORMS += pmd85
 PLATFORMS += s100-cpm
 PLATFORMS += trs80m1
@@ -42,6 +43,7 @@ PLATFORM_COMBOS = \
   msdos+=fujiversal \
   msx+=fujiversal \
   nes+=fujiversal \
+  osic1p+=fujiversal,portslip \
   s100-cpm+=s100,fujiversal,portslip \
   trs80m1+=fujiversal,portslip
 

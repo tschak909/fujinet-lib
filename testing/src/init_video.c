@@ -12,9 +12,9 @@
 #include "c64_find_load.h"
 #endif /* BUILD_C64 */
 
-#if defined(BUILD_PMD85) || defined(BUILD_ADAM)
+#if defined(BUILD_PMD85) || defined(BUILD_ADAM) || defined(BUILD_OSIC1P)
 #include <conio.h>
-#endif /* BUILD_PMD85 || BUILD_ADAM */
+#endif /* BUILD_PMD85 || BUILD_ADAM || BUILD_OSIC1P */
 
 #ifdef BUILD_ATARI5200
 #include <atari5200.h>
@@ -46,6 +46,10 @@ void init_video()
 #elif defined(BUILD_C64)
   c64_save_load_command();
 #elif defined(BUILD_PMD85)
+  clrscr();
+#elif defined(BUILD_OSIC1P)
+  /* cc65's osic1p conio has no constructor: until clrscr() sets its screen pointer, the
+   * first characters land in zero page, over the C stack pointer. */
   clrscr();
 #elif defined(BUILD_ADAM)
   /* The bitmap mode gives each character its own colors. */
